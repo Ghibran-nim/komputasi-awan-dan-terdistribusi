@@ -17,7 +17,17 @@ Kami akhirnya sepakat menggunakan Hybrid Cloud. Arsitektur ini memadukan Soverei
   3. Resource Pooling: Sumber daya komputasi dan database di PDN digabungkan (pooled) untuk melayani banyak instansi sekaligus. Keamanannya tetap terjaga lewat pemisahan logis yang ketat menggunakan VLAN micro-segmentation, tenant namespaces, dan pembatasan hak akses (RBAC). Sementara di sisi public cloud, kapasitas server penyedia dimanfaatkan secara dinamis untuk meredam lonjakan trafik masuk.
   4. Rapid Elasticity: Saat terjadi serbuan akses secara bersamaan—misalnya ketika pendaftaran PPDB dibuka atau saat pencoblosan Pemilu—klaster API Gateway dan worker kontainer di public cloud bisa langsung menggandakan diri (auto-scaling horizontal) dalam hitungan detik. Begitu trafik kembali normal, kapasitasnya otomatis menyusut demi menghemat biaya operasional.
   5. Measured Service: Setiap permintaan verifikasi data dicatat metriknya secara otomatis, mulai dari jumlah query, sisa kuota tiap instansi, waktu respons, hingga kode statusnya. Data telemetri ini sangat berguna untuk audit kepatuhan UU PDP, mendeteksi potensi kecurangan (fraud), hingga menghitung tagihan PNBP bagi mitra komersial.
-- 
+     
+- Analisis Keseimbangan Kerahasiaan (UU PDP) vs Skalabilitas
+  - Kerahasiaan: Database master dan arsip biometrik 100% dikunci di dalam Private Cloud Pusat Data Nasional (PDN) dengan enkripsi Hardware Security Module (HSM) berstandar FIPS 140-2 Level 3. Dengan cara ini, kedaulatan data tetap utuh di bawah hukum Indonesia.
+  - Skalabilitas: Ketika trafik membeludak, lapisan Public Cloud Edge (WAF, API Gateway, Redis Cache, dan Kafka) yang akan pasang badan lebih dulu. Karena public cloud hanya memproses data berbasis token atau hash—dan tidak pernah menyimpan data biometrik mentah maupun NIK asli—sistem tetap bisa melar secara ekstrem tanpa mengorbankan privasi warga.
+
+
+
+
+
+
+
 ## Diskusi service model per komponen
 - ...
 
