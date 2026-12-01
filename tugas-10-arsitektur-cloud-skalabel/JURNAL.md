@@ -61,5 +61,5 @@ Pada pengujian ini, `app2` dimatikan ketika sistem menggunakan 4 instance. Insta
 > Wajib diisi sesuai kebijakan Level 2 di [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Tulis "Tidak memakai AI" pada baris pertama jika memang tidak dipakai. Hanya untuk brainstorming ide/outline — bukan untuk kode/analisis/teks akhir.
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
-|01/12/2026|gemini|Membantu mengerjakan tugas arsitektur cloud yang skalabel dan memahami langkah pengujian horizontal/vertical scaling|Memberikan arahan mengenai struktur eksperimen, load balancing, perbandingan horizontal dan vertical scaling, serta cara membaca hasil pengujian|Digunakan sebagai bahan pemahaman dan penyusunan dokumentasi. Hasil load test dijalankan sendiri menggunakan project dan lingkungan Docker|
-| ... | ... | ... | ... | ... |
+|---|---|---|---|---|
+| 01/12/2026 | Gemini | Membantu mengerjakan tugas arsitektur cloud yang skalabel dan memahami langkah pengujian horizontal/vertical scaling | Memberikan arahan mengenai struktur eksperimen, load balancing, perbandingan horizontal dan vertical scaling, serta cara membaca hasil pengujian | Digunakan sebagai bahan pemahaman dan penyusunan dokumentasi. Hasil load test dijalankan sendiri menggunakan project dan lingkungan Docker |
