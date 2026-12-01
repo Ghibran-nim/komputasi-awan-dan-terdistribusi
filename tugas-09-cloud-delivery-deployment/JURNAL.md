@@ -10,6 +10,15 @@ Opsi ini memang menjamin kendali fisik dan hukum 100% di tangan negara. Meski be
 Model ini sebenarnya cukup pas untuk koordinasi antar-kementerian dan lembaga negara. Sayangnya, arsitekturnya kurang luwes untuk melayani ribuan mitra swasta—seperti perbankan untuk proses KYC nasabah, perusahaan fintech, hingga operator seluler—sekaligus menampung akses jutaan warga.
   4. Pilihan Akhir — Hybrid Cloud:
 Kami akhirnya sepakat menggunakan Hybrid Cloud. Arsitektur ini memadukan Sovereign Private Cloud (Pusat Data Nasional / PDN) khusus untuk lapisan data inti (Core Data Tier seperti database master, mesin biometrik ABIS, dan Hardware Security Module) dengan Elastic Public Cloud sebagai lapisan terluar (Integration & Edge Tier berisi Cloud WAF, API Gateway, tokenized cache, dan penampung antrean pesan). Keduanya dihubungkan lewat jalur khusus Dedicated Redundant Leased Line (MPLS) berenkripsi IPsec AES-256 GCM dengan konsep Zero Trust.
+
+- Justifikasi berdasarkan 5 Karakteristik Esensial NIST SP 800-145
+  1. On-Demand Self-Service: Ribuan instansi mitra—mulai dari bank, kepolisian, hingga pemda—bisa membuat kredensial API, mendaftarkan sertifikat mTLS, dan mengajukan kuota akses secara mandiri lewat Developer Portal. Admin IT pusat tidak perlu lagi repot turun tangan setiap kali ada mitra baru yang ingin terhubung.
+  2. Broad Network Access: Layanan tetap bisa diakses dari berbagai jalur jaringan secara fleksibel. Instansi pemerintah terhubung lewat Jaringan Intra Pemerintah (JIP) atau VPN privat, sektor swasta mengakses lewat secure RESTful API berbasis mTLS (HTTPS), sedangkan masyarakat umum cukup membuka peramban di ponsel untuk mengecek status KTP-el mereka.
+  3. Resource Pooling: Sumber daya komputasi dan database di PDN digabungkan (pooled) untuk melayani banyak instansi sekaligus. Keamanannya tetap terjaga lewat pemisahan logis yang ketat menggunakan VLAN micro-segmentation, tenant namespaces, dan pembatasan hak akses (RBAC). Sementara di sisi public cloud, kapasitas server penyedia dimanfaatkan secara dinamis untuk meredam lonjakan trafik masuk.
+  4.Rapid Elasticity: Saat terjadi serbuan akses secara bersamaan—misalnya ketika pendaftaran PPDB dibuka atau saat pencoblosan Pemilu—klaster API Gateway dan worker kontainer di public cloud bisa langsung menggandakan diri (auto-scaling horizontal) dalam hitungan detik. Begitu trafik kembali normal, kapasitasnya otomatis menyusut demi menghemat biaya operasional.
+  5. Measured Service: Setiap permintaan verifikasi data dicatat metriknya secara otomatis, mulai dari jumlah query, sisa kuota tiap instansi, waktu respons, hingga kode statusnya. Data telemetri ini sangat berguna untuk audit kepatuhan UU PDP, mendeteksi potensi kecurangan (fraud), hingga menghitung tagihan PNBP bagi mitra komersial.
+
+- 
 ## Diskusi service model per komponen
 - ...
 
